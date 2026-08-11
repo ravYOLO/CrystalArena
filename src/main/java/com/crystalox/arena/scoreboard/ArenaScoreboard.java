@@ -42,27 +42,37 @@ public class ArenaScoreboard {
     }
 
     private void clearScoreboard(Player player) {
-        if (player.getScoreboard().getObjective("crystalarena") != null) {
-            player.getScoreboard().clearSlot(DisplaySlot.SIDEBAR);
+        Scoreboard sb = player.getScoreboard();
+        if (sb == Bukkit.getScoreboardManager().getMainScoreboard()) {
+            return;
+        }
+        Objective obj = sb.getObjective("crystalarena");
+        if (obj != null) {
+            resetOwnEntries(sb, obj);
+            sb.clearSlot(DisplaySlot.SIDEBAR);
         }
     }
 
     private void applyScoreboard(Player player, Arena arena, ArenaManager manager) {
         Scoreboard sb = player.getScoreboard();
-        if (sb.getObjective("crystalarena") == null) {
-            sb = Bukkit.getScoreboardManager().getNewScoreboard();
-        }
         Objective obj = sb.getObjective("crystalarena");
-        if (obj == null) {
+        if (obj == null || sb == Bukkit.getScoreboardManager().getMainScoreboard()) {
+            sb = Bukkit.getScoreboardManager().getNewScoreboard();
             obj = sb.registerNewObjective("crystalarena", "dummy", Message.color("&6&lCrystalArena"));
         }
         obj.setDisplaySlot(DisplaySlot.SIDEBAR);
         obj.setDisplayName(Message.color("&6&lCrystalArena"));
-        for (String entry : sb.getEntries()) {
-            sb.resetScores(entry);
-        }
+        resetOwnEntries(sb, obj);
         populate(obj, arena, manager);
         player.setScoreboard(sb);
+    }
+
+    private void resetOwnEntries(Scoreboard sb, Objective obj) {
+        for (String entry : sb.getEntries()) {
+            if (obj.getScore(entry).isScoreSet()) {
+                sb.resetScores(entry);
+            }
+        }
     }
 
     private void populate(Objective obj, Arena arena, ArenaManager manager) {

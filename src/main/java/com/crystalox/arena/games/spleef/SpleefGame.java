@@ -38,6 +38,10 @@ public class SpleefGame implements com.crystalox.arena.game.Game {
         regenTicks = g.getInt("regen-seconds", 3) * 20;
         Location min = arena.getMin();
         Location max = arena.getMax();
+        if (arena.getWorld() == null || min == null || max == null) {
+            arena.getManager().stop(arena);
+            return;
+        }
         for (int x = min.getBlockX(); x <= max.getBlockX(); x++) {
             for (int z = min.getBlockZ(); z <= max.getBlockZ(); z++) {
                 Block block = arena.getWorld().getBlockAt(x, floorY, z);
@@ -87,9 +91,9 @@ public class SpleefGame implements com.crystalox.arena.game.Game {
     public void onBlockBreak(Arena arena, Player player, Block block) {
         if (floor.containsKey(block.getLocation())) {
             floor.remove(block.getLocation());
-            block.setType(Material.AIR);
             final BlockData data = block.getBlockData();
             final Location loc = block.getLocation();
+            block.setType(Material.AIR);
             plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
                 Block b = loc.getBlock();
                 if (b.getType().equals(Material.AIR)) {

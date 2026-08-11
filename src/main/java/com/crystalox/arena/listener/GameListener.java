@@ -71,10 +71,9 @@ public class GameListener implements Listener {
             event.setCancelled(true);
             return;
         }
+        event.setCancelled(true);
         if (arena.getType() == GameType.SPLEEF) {
             arena.getGame().onBlockBreak(arena, player, block);
-        } else {
-            event.setCancelled(true);
         }
     }
 
@@ -147,7 +146,9 @@ public class GameListener implements Listener {
             if (lobby != null) {
                 event.setRespawnLocation(lobby);
             }
-            player.setGameMode(GameMode.SPECTATOR);
+            if (arena.getState() == GameState.IN_GAME && arena.isSpectator(player)) {
+                player.setGameMode(GameMode.SPECTATOR);
+            }
         }
     }
 

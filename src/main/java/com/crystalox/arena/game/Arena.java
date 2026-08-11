@@ -48,8 +48,9 @@ public class Arena {
         loadSpawns(section);
         this.min = readLocation(section.getConfigurationSection("bounds.min"), world);
         this.max = readLocation(section.getConfigurationSection("bounds.max"), world);
-        this.minPlayers = section.getInt("min-players");
-        this.maxPlayers = section.getInt("max-players");
+        normalizeBounds();
+        this.minPlayers = Math.max(1, section.getInt("min-players"));
+        this.maxPlayers = Math.max(this.minPlayers, section.getInt("max-players"));
         this.gameSection = section.getConfigurationSection("game");
     }
 
@@ -115,6 +116,20 @@ public class Arena {
 
     public void setState(GameState s) {
         state = s;
+    }
+
+    private void normalizeBounds() {
+        if (min == null || max == null) {
+            return;
+        }
+        double x1 = Math.min(min.getX(), max.getX());
+        double x2 = Math.max(min.getX(), max.getX());
+        double z1 = Math.min(min.getZ(), max.getZ());
+        double z2 = Math.max(min.getZ(), max.getZ());
+        min.setX(x1);
+        min.setZ(z1);
+        max.setX(x2);
+        max.setZ(z2);
     }
 
     public boolean isPlayer(Player p) {

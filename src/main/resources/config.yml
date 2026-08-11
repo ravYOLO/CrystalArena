@@ -12,9 +12,8 @@ settings:
     arena-joined: '&aYou joined arena &e%arena%&a.'
     arena-left: '&aYou left the arena.'
     arena-not-in: '&cYou are not in an arena.'
+    already-in-arena: '&cYou are already in an arena.'
     arena-starting: '&aGame starts in &e%time%&a...'
-    arena-start-now: '&6&lGO GO GO!'
-    arena-waiting: '&7Waiting for more players (%players%/%max%)...'
     game-win: '&6&l%player% &awon the game!'
     game-lose: '&7Game over! Winner: &e%winner%'
     game-cancelled: '&7The game was cancelled.'
@@ -31,7 +30,6 @@ settings:
     list-entry: '&7- &e%arena% &8[%state%] &7%players%/%max%'
     created: '&aArena &e%arena% &acreated.'
     deleted: '&aArena &e%arena% &adeleted.'
-    saved: '&aSaved.'
     lobby-set: '&aLobby position set.'
     spawn-set: '&aSpawn &e%index% &aset.'
     pos1-set: '&aPosition 1 set.'
@@ -40,7 +38,6 @@ settings:
     forcestart: '&aGame started!'
     stop: '&aArena stopped and reset.'
     reloaded: '&aArenas reloaded.'
-    sign-join: '&aClick to join &e%arena%'
     economy-missing: '&cEconomyPlus not found — reward skipped.'
 arenas:
   # Created via: /arena create <id> <spleef|tnttag>

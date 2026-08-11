@@ -71,7 +71,10 @@ public class TntTagGame implements Game {
 
     @Override
     public void onTick(Arena arena) {
-        if (tagger == null) return;
+        if (tagger == null) {
+            repick(arena);
+            return;
+        }
         Player tagPlayer = Bukkit.getPlayer(tagger);
         if (tagPlayer == null || !arena.isPlayer(tagPlayer)) {
             repick(arena);
@@ -110,7 +113,8 @@ public class TntTagGame implements Game {
         removeTntHelmet(Bukkit.getPlayer(tagger));
         List<UUID> actives = new ArrayList<>();
         for (UUID u : arena.getPlayers()) {
-            if (!arena.getSpectators().contains(u)) {
+            Player p = Bukkit.getPlayer(u);
+            if (p != null && p.isOnline() && !arena.getSpectators().contains(u)) {
                 actives.add(u);
             }
         }

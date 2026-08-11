@@ -26,6 +26,7 @@ public class ArenaManager {
     private final JavaPlugin plugin;
     private final Map<String, Arena> arenas = new LinkedHashMap<String, Arena>();
     private final Map<String, Integer> countdowns = new HashMap<String, Integer>();
+    private final Map<UUID, Location> origins = new HashMap<UUID, Location>();
     private final ArenaScoreboard scoreboard;
     private BukkitTask tickTask;
 
@@ -115,20 +116,21 @@ public class ArenaManager {
         countdowns.remove(key);
         plugin.getConfig().set("arenas." + key, null);
         plugin.saveConfig();
-        if (arena.getState() == GameState.IN_GAME || arena.getState() == GameState.ENDING) {
-            for (UUID uuid : arena.getPlayers()) {
-                Player p = Bukkit.getPlayer(uuid);
-                if (p != null) {
-                    p.teleport(p.getWorld().getSpawnLocation());
-                    p.setGameMode(GameMode.SURVIVAL);
-                }
+        for (UUID uuid : arena.getPlayers()) {
+            Player p = Bukkit.getPlayer(uuid);
+            if (p != null) {
+                restorePlayer(p);
             }
-            arena.getGame().onReset(arena);
         }
+        arena.getGame().onReset(arena);
     }
 
     public boolean join(Player player, Arena arena) {
-        if (arena == null || !arena.isEnabled() || getArenaByPlayer(player.getUniqueId()) != null) {
+        if (arena == null || !arena.isEnabled()) {
+            return false;
+        }
+        if (getArenaByPlayer(player.getUniqueId()) != null) {
+            player.sendMessage(Message.of(msgs(), "already-in-arena"));
             return false;
         }
         GameState state = arena.getState();
@@ -140,6 +142,7 @@ public class ArenaManager {
             player.sendMessage(Message.of(msgs(), "arena-full").replace("%arena%", arena.getId()));
             return false;
         }
+        origins.put(player.getUniqueId(), player.getLocation());
         player.teleport(arena.getLobby());
         player.getInventory().clear();
         player.setGameMode(GameMode.ADVENTURE);
@@ -160,13 +163,13 @@ public class ArenaManager {
             return;
         }
         boolean wasInGame = arena.getState() == GameState.IN_GAME;
-        if (wasInGame) {
+        if (wasInGame && !arena.isSpectator(player)) {
             eliminate(arena, player, null);
         }
         arena.removePlayer(player);
         arena.getGame().onPlayerLeave(arena, player);
         restorePlayer(player);
-        if (!wasInGame) {
+        if (!wasInGame && arena.getState() != GameState.ENDING) {
             if (arena.activeCount() < arena.getMinPlayers()) {
                 countdowns.remove(arena.getId());
                 arena.setState(GameState.WAITING);
@@ -179,7 +182,8 @@ public class ArenaManager {
         p.getInventory().clear();
         p.setGameMode(GameMode.SURVIVAL);
         p.getScoreboard().clearSlot(DisplaySlot.SIDEBAR);
-        p.teleport(p.getWorld().getSpawnLocation());
+        Location origin = origins.remove(p.getUniqueId());
+        p.teleport(origin != null ? origin : p.getWorld().getSpawnLocation());
     }
 
     public void eliminate(Arena arena, Player player, Player killer) {
@@ -241,6 +245,7 @@ public class ArenaManager {
 
     public void forcestart(Arena arena) {
         if (arena.getState() == GameState.WAITING || arena.getState() == GameState.STARTING) {
+            arena.setState(GameState.STARTING);
             countdowns.put(arena.getId(), 1);
         }
     }
@@ -279,7 +284,12 @@ public class ArenaManager {
     private void handleStarting(Arena a) {
         int c = countdowns.getOrDefault(a.getId(), 0);
         if (c <= 1) {
-            startGame(a);
+            if (a.activeCount() >= a.getMinPlayers() && a.activeCount() > 0) {
+                startGame(a);
+            } else {
+                countdowns.remove(a.getId());
+                a.setState(GameState.WAITING);
+            }
             return;
         }
         countdowns.put(a.getId(), c - 1);
