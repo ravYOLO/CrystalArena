@@ -1,0 +1,14 @@
+name: CrystalArena
+version: 1.0.0
+main: com.crystalox.arena.ArenaPlugin
+api-version: '1.16'
+softdepend: [EconomyPlus]
+commands:
+  arena:
+    description: CrystalArena main command
+    usage: /arena <join|leave|list|create|delete|setlobby|setspawn|setpos1|setpos2|setfloory|forcestart|stop|reload>
+permissions:
+  crystalox.arena.use:
+    default: true
+  crystalox.arena.admin:
+    default: op

@@ -1,0 +1,57 @@
+settings:
+  countdown-seconds: 15
+  end-seconds: 10
+  rewards:
+    win-money: 100
+    lose-money: 25
+  messages:
+    no-permission: '&cYou do not have permission.'
+    arena-not-found: '&cArena &e%arena% &cnot found.'
+    arena-full: '&cArena &e%arena% &cis full.'
+    arena-in-game: '&cArena &e%arena% &cis already in game.'
+    arena-joined: '&aYou joined arena &e%arena%&a.'
+    arena-left: '&aYou left the arena.'
+    arena-not-in: '&cYou are not in an arena.'
+    arena-starting: '&aGame starts in &e%time%&a...'
+    arena-start-now: '&6&lGO GO GO!'
+    arena-waiting: '&7Waiting for more players (%players%/%max%)...'
+    game-win: '&6&l%player% &awon the game!'
+    game-lose: '&7Game over! Winner: &e%winner%'
+    game-cancelled: '&7The game was cancelled.'
+    you-won: '&aYou won! &e+%money% &acoins.'
+    you-lost: '&7You lost... &e+%money% &acoins.'
+    you-eliminated: '&cYou were eliminated!'
+    eliminated-fall: '&7%player% &efell out!'
+    eliminated-tag: '&7%player% &eblew up!'
+    you-are-tag: '&c&lYou are IT!'
+    tag-changed: '&7%player% &eis now IT!'
+    tag-timer: '&c&lIT: &f%time%'
+    usage: '&cUsage: /arena <join|leave|list|create|delete|setlobby|setspawn|setpos1|setpos2|setfloory|forcestart|stop|reload>'
+    list-header: '&6&lArenas:'
+    list-entry: '&7- &e%arena% &8[%state%] &7%players%/%max%'
+    created: '&aArena &e%arena% &acreated.'
+    deleted: '&aArena &e%arena% &adeleted.'
+    saved: '&aSaved.'
+    lobby-set: '&aLobby position set.'
+    spawn-set: '&aSpawn &e%index% &aset.'
+    pos1-set: '&aPosition 1 set.'
+    pos2-set: '&aPosition 2 set.'
+    floor-y-set: '&aFloor Y set to &e%y%&a.'
+    forcestart: '&aGame started!'
+    stop: '&aArena stopped and reset.'
+    reloaded: '&aArenas reloaded.'
+    sign-join: '&aClick to join &e%arena%'
+    economy-missing: '&cEconomyPlus not found — reward skipped.'
+arenas:
+  # Created via: /arena create <id> <spleef|tnttag>
+  # demo:
+  #   game-type: SPLEEF
+  #   world: world
+  #   lobby: {x: 0, y: 70, z: 0, yaw: 0, pitch: 0}
+  #   spawns: []
+  #   bounds: {min: {x: -10, y: 60, z: -10}, max: {x: 10, y: 70, z: 10}}
+  #   game:
+  #     floor-y: 63
+  #     regen-seconds: 3
+  #   min-players: 2
+  #   max-players: 8
