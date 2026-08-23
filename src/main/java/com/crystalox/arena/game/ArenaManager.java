@@ -224,7 +224,11 @@ public class ArenaManager {
         arena.getGame().onEnd(arena);
         RewardManager rewardManager = new RewardManager(plugin);
         rewardManager.endGame(arena, winner);
-        plugin.getServer().getScheduler().runTaskLater(plugin, () -> resetArena(arena), plugin.getConfig().getInt("settings.end-seconds", 10) * 20L);
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            if (arena.getState() == GameState.ENDING) {
+                resetArena(arena);
+            }
+        }, plugin.getConfig().getInt("settings.end-seconds", 10) * 20L);
     }
 
     public void resetArena(Arena arena) {

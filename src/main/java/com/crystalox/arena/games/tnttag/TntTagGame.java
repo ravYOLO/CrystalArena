@@ -110,7 +110,9 @@ public class TntTagGame implements Game {
     }
 
     private void repick(Arena arena) {
-        removeTntHelmet(Bukkit.getPlayer(tagger));
+        if (tagger != null) {
+            removeTntHelmet(Bukkit.getPlayer(tagger));
+        }
         List<UUID> actives = new ArrayList<>();
         for (UUID u : arena.getPlayers()) {
             Player p = Bukkit.getPlayer(u);
